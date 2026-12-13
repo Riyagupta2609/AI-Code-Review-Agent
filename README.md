@@ -18,6 +18,8 @@ The platform combines rule-based code analysis with Retrieval-Augmented Generati
 - Uses separate analysis agents for different programming languages.
 - Executes code analysis and security analysis in parallel.
 
+<img width="1242" height="1020" alt="image" src="https://github.com/user-attachments/assets/4e30a7e9-8449-422c-b4cf-2320bb7320db" />
+
 ### 2. Security Vulnerability Detection
 Identifies potential issues such as:
 - SQL Injection
@@ -27,6 +29,8 @@ Identifies potential issues such as:
 - Cross-Site Request Forgery (CSRF)
 - Broken Access Control
 
+<img width="1832" height="938" alt="image" src="https://github.com/user-attachments/assets/5fe565b5-2ad9-456c-b759-ec0816f227de" />
+
 ### 3. Automated Remediation
 The Remediation Agent provides:
 - Recommended fixes for detected issues.
@@ -34,12 +38,17 @@ The Remediation Agent provides:
 - Explanations of vulnerabilities.
 - Secure coding best practices.
 
+<img width="1780" height="972" alt="image" src="https://github.com/user-attachments/assets/31e32e3f-ebc8-4d07-b9fc-2f214f412fa8" />
+<img width="1752" height="758" alt="image" src="https://github.com/user-attachments/assets/6c7e5c2e-7a19-4d44-8d55-9d2d453b2014" />
+
 ### 4. Pull Request Summary
 The PR Summary Agent generates a structured review containing:
 - Executive overview.
 - Severity-wise issue breakdown.
 - Prioritized fixes.
 - Review conclusion.
+
+<img width="1785" height="992" alt="image" src="https://github.com/user-attachments/assets/446856b9-a680-43f5-b71f-6500e2169d69" />
 
 ### 5. Conversational Security Assistant
 An integrated chatbot helps developers understand code and security concepts.
@@ -50,6 +59,8 @@ It uses:
 - FAISS for similarity-based document retrieval.
 - Sentence Transformers for text embeddings.
 - Groq API for response generation.
+
+<img width="1732" height="975" alt="image" src="https://github.com/user-attachments/assets/2ccced03-4824-477e-bd0b-c72893d1352a" />
 
 ### 6. Interactive Dashboard
 The web interface provides:
@@ -118,6 +129,7 @@ The application follows a modular architecture in which specialized agents handl
                      v
               Assistant Response
 ```
+
 
 ## Technology Stack
 
