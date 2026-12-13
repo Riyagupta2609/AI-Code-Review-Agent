@@ -1,0 +1,161 @@
+OWASP Secure Coding Guidelines
+
+1. SQL Injection
+
+SQL Injection occurs when untrusted user input is directly incorporated into SQL queries.
+
+Risk:
+Attackers may manipulate database queries, access unauthorized data, modify records, or delete data.
+
+Common insecure practice:
+Building SQL queries by concatenating user input directly into the query string.
+
+Secure practices:
+- Use parameterized queries or prepared statements.
+- Validate and sanitize user input.
+- Use least-privilege database accounts.
+- Avoid dynamically constructing SQL queries from untrusted input.
+
+
+2. Cross-Site Scripting (XSS)
+
+Cross-Site Scripting occurs when untrusted data is included in a web page and executed as JavaScript in a user's browser.
+
+Risk:
+Attackers may steal session information, manipulate web pages, or perform actions on behalf of users.
+
+Secure practices:
+- Validate and sanitize user input.
+- Properly encode output before displaying it.
+- Use Content Security Policy where appropriate.
+- Avoid inserting untrusted content directly into HTML.
+
+
+3. Cross-Site Request Forgery (CSRF)
+
+CSRF occurs when an attacker tricks an authenticated user into sending an unintended request to a web application.
+
+Risk:
+An attacker may cause actions such as changing account information or performing transactions without the user's intention.
+
+Secure practices:
+- Use anti-CSRF tokens.
+- Use SameSite cookie attributes.
+- Verify request origin where appropriate.
+- Require re-authentication for sensitive operations.
+
+
+4. Hardcoded Secrets
+
+Hardcoded secrets occur when passwords, API keys, tokens, database credentials, or other sensitive information are stored directly in source code.
+
+Risk:
+Anyone with access to the source code may obtain the credentials.
+
+Secure practices:
+- Store secrets in environment variables or a secure secrets manager.
+- Never commit credentials to source control.
+- Rotate exposed credentials.
+- Use different credentials for development and production.
+
+
+5. Broken Access Control
+
+Broken access control occurs when an application does not properly restrict what authenticated users are allowed to access or modify.
+
+Risk:
+Users may access resources or perform actions that should be restricted.
+
+Secure practices:
+- Enforce authorization on the server side.
+- Apply the principle of least privilege.
+- Deny access by default.
+- Verify permissions for every sensitive operation.
+
+
+6. Insecure Authentication
+
+Insecure authentication occurs when an application does not properly protect user authentication and session management.
+
+Risk:
+Attackers may obtain unauthorized access to user accounts.
+
+Secure practices:
+- Use strong password policies.
+- Store passwords using secure password hashing algorithms.
+- Implement multi-factor authentication where appropriate.
+- Protect session tokens.
+- Implement secure session expiration.
+
+
+7. Security Misconfiguration
+
+Security misconfiguration occurs when systems, frameworks, servers, or applications are configured insecurely.
+
+Examples:
+- Default passwords.
+- Unnecessary services enabled.
+- Debug mode enabled in production.
+- Excessive error information.
+- Missing security headers.
+
+Secure practices:
+- Use secure default configurations.
+- Remove unnecessary services and features.
+- Disable debugging in production.
+- Apply security updates.
+- Configure appropriate security headers.
+
+
+8. Input Validation
+
+Input validation ensures that data received from users or external systems matches the expected format.
+
+Risk:
+Unvalidated input can contribute to vulnerabilities such as SQL injection, XSS, command injection, and path traversal.
+
+Secure practices:
+- Validate input on the server side.
+- Use allowlists where possible.
+- Check data type, length, range, and format.
+- Never trust client-side validation alone.
+
+
+9. Sensitive Data Exposure
+
+Sensitive information such as passwords, authentication tokens, personal information, or financial data must be protected.
+
+Secure practices:
+- Use encryption for sensitive data in transit.
+- Protect sensitive data at rest.
+- Avoid logging secrets and sensitive information.
+- Use HTTPS for network communication.
+- Minimize collection and storage of sensitive data.
+
+
+10. Secure Error Handling
+
+Applications should not expose internal implementation details through error messages.
+
+Risk:
+Detailed errors may reveal database information, file paths, internal services, or source code.
+
+Secure practices:
+- Show generic errors to users.
+- Log detailed information securely on the server.
+- Avoid exposing stack traces in production.
+- Do not include passwords, tokens, or secrets in logs.
+
+
+General Secure Coding Principles
+
+- Validate all untrusted input.
+- Use least privilege.
+- Keep dependencies updated.
+- Avoid hardcoded credentials.
+- Use secure authentication and authorization.
+- Protect sensitive data.
+- Handle errors securely.
+- Log security-relevant events appropriately.
+- Review code for security vulnerabilities before deployment.
+- Follow secure coding standards throughout the software development lifecycle.
