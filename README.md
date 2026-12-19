@@ -1,27 +1,29 @@
 # AI Code Review & Security Analysis Agent
 
-An intelligent code review platform that analyzes Python and Java source code to identify potential security vulnerabilities and code quality issues. It uses a multi-agent architecture to analyze code, suggest corrections, generate review summaries, and answer developer queries through a conversational security assistant.
+An intelligent code review platform that analyzes Python and Java source code to identify potential security vulnerabilities and code quality issues. It uses a multi-agent architecture to analyze code, suggest corrections, generate review summaries, create downloadable PDF reports, and answer developer queries through a conversational security assistant.
 
 ## Overview
 
-Code reviews are an important part of software development, but manually identifying security vulnerabilities and maintaining consistent code quality can be time-consuming.
+Code reviews are an important part of software development, but manually identifying security vulnerabilities and maintaining consistent code quality can be time-consuming. This project aims to simplify that process through specialized analysis agents and a conversational assistant.
 
-This project aims to simplify that process through specialized analysis agents and a conversational assistant. Developers can submit Python or Java code, validate it, analyze potential issues, review suggested corrections, and interact with an assistant to understand security-related concepts.
-
-The platform combines rule-based code analysis with Retrieval-Augmented Generation (RAG) to provide practical and context-aware security guidance.
+The platform combines rule-based code analysis with Retrieval-Augmented Generation (RAG) to provide practical and context-aware security guidance. It also provides automated remediation suggestions, project-defined code health scoring, interactive visualizations, and downloadable security review reports.
 
 ## Key Features
 
 ### 1. Multi-Agent Code Analysis
+
 - Supports Python and Java source code.
 - Identifies potential code quality issues and security vulnerabilities.
 - Uses separate analysis agents for different programming languages.
-- Executes code analysis and security analysis in parallel.
+- Executes code analysis and security analysis in parallel through an orchestrator.
+- Combines findings from specialized agents for a consolidated review.
 
 <img width="1242" height="1020" alt="image" src="https://github.com/user-attachments/assets/4e30a7e9-8449-422c-b4cf-2320bb7320db" />
 
 ### 2. Security Vulnerability Detection
+
 Identifies potential issues such as:
+
 - SQL Injection
 - Cross-Site Scripting (XSS)
 - Hardcoded Secrets
@@ -29,41 +31,57 @@ Identifies potential issues such as:
 - Cross-Site Request Forgery (CSRF)
 - Broken Access Control
 
+The security analysis agents inspect submitted code using rule-based checks and pattern matching to identify potentially unsafe coding practices.
+
 <img width="1832" height="938" alt="image" src="https://github.com/user-attachments/assets/5fe565b5-2ad9-456c-b759-ec0816f227de" />
 
 ### 3. Automated Remediation
+
 The Remediation Agent provides:
+
 - Recommended fixes for detected issues.
 - Corrected code examples.
 - Explanations of vulnerabilities.
 - Secure coding best practices.
+- Suggestions to improve code quality.
 
 <img width="1780" height="972" alt="image" src="https://github.com/user-attachments/assets/31e32e3f-ebc8-4d07-b9fc-2f214f412fa8" />
+
 <img width="1752" height="758" alt="image" src="https://github.com/user-attachments/assets/6c7e5c2e-7a19-4d44-8d55-9d2d453b2014" />
 
 ### 4. Pull Request Summary
+
 The PR Summary Agent generates a structured review containing:
+
 - Executive overview.
 - Severity-wise issue breakdown.
 - Prioritized fixes.
 - Review conclusion.
+- Summary of code quality and security concerns.
 
 <img width="1785" height="992" alt="image" src="https://github.com/user-attachments/assets/446856b9-a680-43f5-b71f-6500e2169d69" />
 
 ### 5. Conversational Security Assistant
-An integrated chatbot helps developers understand code and security concepts.
+
+An integrated chatbot helps developers understand code issues and security concepts.
 
 It uses:
+
 - Retrieval-Augmented Generation (RAG).
 - OWASP security guidelines as its knowledge source.
 - FAISS for similarity-based document retrieval.
 - Sentence Transformers for text embeddings.
 - Groq API for response generation.
+- Conversation history for contextual follow-up questions.
+
+The assistant helps explain vulnerabilities, review findings, understand remediation suggestions, and answer programming and cybersecurity-related questions. It also follows a domain restriction to avoid unrelated general-purpose queries.
 
 <img width="1732" height="975" alt="image" src="https://github.com/user-attachments/assets/2ccced03-4824-477e-bd0b-c72893d1352a" />
 
 ### 6. Interactive Dashboard
+
 The web interface provides:
+
 - Source code input and file upload.
 - Python and Java language selection.
 - Code validation before analysis.
@@ -71,65 +89,107 @@ The web interface provides:
 - Project-defined code health score.
 - Recommended fixes and corrected code examples.
 - Conversational assistant with Markdown-formatted responses.
+- Interactive charts for security and code quality insights.
+
+The dashboard includes visual representations of security findings, severity distribution, issue categories, and overall code health. A 3D security visualization provides an interactive view of findings and supports rotation and exploration.
+
+### 7. PDF Security Review Reports
+
+The application includes a PDF report generation feature that allows developers to download a structured report of their code analysis.
+
+The generated report includes:
+
+- Executive summary of the code review.
+- Overall code health score and status.
+- Severity-wise breakdown of findings.
+- Detailed descriptions of detected issues.
+- Relevant code context and line information.
+- Potential impact of identified vulnerabilities.
+- Recommended remediation steps.
+- Prioritized improvement recommendations.
+
+The PDF report provides a consolidated record of the analysis and can be used for reviewing findings, documenting results, and presenting the project's security assessment.
+
+### 8. Testing and Evaluation
+
+Milestone 4 also introduced sample-based evaluation and testing to assess the application's analysis and reporting functionality.
+
+The evaluation covers:
+
+- Vulnerable Python code samples.
+- Vulnerable Java code samples.
+- Clean Python code samples.
+- Detection of expected security and code quality issues.
+- Handling of code samples without detected findings.
+- PDF generation with findings and without findings.
+- Report endpoint response and finding deduplication.
+- RAG retrieval evaluation for security-related queries.
+
+The sample evaluation helps assess the consistency of the analysis agents and the reliability of the report-generation workflow.
 
 ## System Architecture
 
 The application follows a modular architecture in which specialized agents handle different responsibilities.
 
 ```text
-                 Developer
-                     |
-                     v
-              Web Dashboard
-                     |
-                     v
-              FastAPI Backend
-                     |
-                     v
+                  Developer
+                      |
+                      v
+                Web Dashboard
+                      |
+                      v
+                FastAPI Backend
+                      |
+                      v
              Code Review Orchestrator
-                     |
-          +----------+----------+
-          |                     |
-          v                     v
-    Code Analysis Agent   Security Agent
-          |                     |
-          +----------+----------+
-                     |
-                     v
-               All Findings
-                     |
-          +----------+----------+
-          |                     |
-          v                     v
-   Remediation Agent     PR Summary Agent
-          |                     |
-          +----------+----------+
-                     |
-                     v
-              Review Dashboard
+                      |
+          +-----------+-----------+
+          |                       |
+          v                       v
+   Code Analysis Agent     Security Agent
+          |                       |
+          +-----------+-----------+
+                      |
+                      v
+                 All Findings
+                      |
+          +-----------+-----------+
+          |                       |
+          v                       v
+   Remediation Agent      PR Summary Agent
+          |                       |
+          +-----------+-----------+
+                      |
+                      v
+                Review Dashboard
+                      |
+          +-----------+-----------+
+          |                       |
+          v                       v
+    Interactive Charts       PDF Report
+                              Generation
 
 
-       Conversational Assistant
-                     |
-                     v
-               User Query
-                     |
-                     v
+       Conversational Security Assistant
+                      |
+                      v
+                  User Query
+                      |
+                      v
              Sentence Transformer
-                     |
-                     v
-                FAISS Index
-                     |
-                     v
+                      |
+                      v
+                 FAISS Index
+                      |
+                      v
              Retrieved OWASP Context
-                     |
-                     v
-                 Groq API
-                     |
-                     v
+                      |
+                      v
+                  Groq API
+                      |
+                      v
               Assistant Response
 ```
-
 
 ## Technology Stack
 
@@ -143,7 +203,11 @@ The application follows a modular architecture in which specialized agents handl
 | Vector Search | FAISS |
 | Generative AI | Groq API |
 | Knowledge Base | OWASP Security Guidelines |
+| Visualization | Chart.js, Plotly |
+| PDF Generation | ReportLab |
 | API Validation | Pydantic |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
 
 ## Project Structure
 
@@ -160,7 +224,9 @@ AI-Code-Review-Agent/
 │   └── orchestrator.py
 │
 ├── backend/
-│   └── main.py
+│   ├── __init__.py
+│   ├── main.py
+│   └── report_routes.py
 │
 ├── frontend/
 │   ├── index.html
@@ -174,6 +240,21 @@ AI-Code-Review-Agent/
 │   └── chat_assistant.py
 │
 ├── tests/
+│   ├── test_milestone4.py
+│   ├── evaluate_rag_retrieval.py
+│   ├── evaluate_review_samples.py
+│   └── milestone4_sample_results.json
+│
+├── documentations/
+│   ├── Agile_Template_v0.1.xls
+│   ├── Defect_Tracker Template_v0.1.xlsx
+│   ├── Unit_Test_Plan_v0.1.xlsx
+│   ├── Final_Demo_Script.md
+│   ├── Milestone_4_Implementation_Report.md
+│   ├── Milestone_4_Sample_Evaluation.md
+│   └── code_review_report_2026-12-17.pdf
+│
+├── reports/
 │
 ├── .env.example
 ├── .gitignore
@@ -181,7 +262,7 @@ AI-Code-Review-Agent/
 └── README.md
 ```
 
-*Note: The structure above illustrates the main project modules. Refer to the repository for the actual filenames.*
+*Note: The structure illustrates the main project modules and documentation. Refer to the repository for the latest filenames and additional resources.*
 
 ## Installation and Setup
 
@@ -259,7 +340,9 @@ The interactive dashboard will be available in your browser.
 4. **Security Review:** Security agents inspect the code for potential vulnerabilities.
 5. **Remediation:** The Remediation Agent generates suggested corrections and secure coding recommendations.
 6. **PR Summary:** The PR Summary Agent organizes findings by severity and prioritizes fixes.
-7. **Conversational Assistance:** Developers can ask questions and receive answers supported by retrieved security knowledge.
+7. **Dashboard Visualization:** The frontend displays findings, severity distributions, code health information, and interactive charts.
+8. **PDF Report Generation:** The report functionality generates a downloadable document containing the review summary, findings, and remediation recommendations.
+9. **Conversational Assistance:** Developers can ask questions and receive answers supported by retrieved security knowledge.
 
 ## API Endpoints
 
@@ -270,6 +353,10 @@ The interactive dashboard will be available in your browser.
 | POST | `/analyze` | Performs code review and security analysis |
 | POST | `/chat` | Handles conversational assistant queries |
 | GET | `/health` | Checks application status |
+| — | `/report` | PDF security report generation and download |
+
+*Refer to the backend implementation for the exact request method and parameters of the report endpoint.*
+
 
 ## Important Notes and Limitations
 
@@ -279,6 +366,7 @@ The interactive dashboard will be available in your browser.
 - The health score is a project-defined heuristic based on finding severity, not an industry-standard security rating.
 - Suggested corrected code may require adaptation to the application's framework, database driver, or surrounding implementation.
 - The conversational assistant uses retrieved OWASP knowledge to support its answers. Its responses should still be reviewed before applying security changes.
+- PDF reports reflect the results produced by the current analysis system and should not be treated as a certification of security.
 
 ## Future Enhancements
 
@@ -288,6 +376,8 @@ The interactive dashboard will be available in your browser.
 - Automated unit test generation for suggested fixes.
 - GitHub pull request integration.
 - More comprehensive security testing and validation.
+- Expanded security knowledge base and retrieval evaluation.
+- Improved reporting and export options.
 
 ## Author
 
@@ -299,4 +389,4 @@ GitHub: [@Riyagupta2609](https://github.com/Riyagupta2609)
 
 ---
 
-*Built as an AI-powered developer tool exploring multi-agent systems, secure coding practices, and Retrieval-Augmented Generation.*
+*Built as an AI-powered developer tool exploring multi-agent systems, secure coding practices, automated code remediation, and Retrieval-Augmented Generation.*
