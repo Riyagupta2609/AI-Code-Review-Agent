@@ -8,9 +8,11 @@ from pydantic import BaseModel, Field
 
 from agents.orchestrator import CodeReviewOrchestrator
 from rag.chat_assistant import ConversationalCodeAssistant
+from backend.report_routes import router as report_router
 
 
 app = FastAPI(title="AI Code Review and Security Analysis Agent")
+app.include_router(report_router)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"

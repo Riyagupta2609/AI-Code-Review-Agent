@@ -1,0 +1,259 @@
+{
+  "generated_at": "2026-12-17T21:02:55+05:30",
+  "test_count": 3,
+  "passed": 3,
+  "failed": 0,
+  "results": [
+    {
+      "sample": "Python vulnerable sample",
+      "language": "Python",
+      "expected_findings": [
+        "Debug Statement",
+        "Hardcoded Secret",
+        "SQL Injection"
+      ],
+      "actual_findings": [
+        "Debug Statement",
+        "Hardcoded Secret",
+        "SQL Injection"
+      ],
+      "total_findings": 3,
+      "missing_findings": [],
+      "unexpected_findings": [],
+      "remediation_complete": true,
+      "summary_consistent": true,
+      "passed": true,
+      "findings": [
+        {
+          "type": "Hardcoded Secret",
+          "severity": "HIGH",
+          "line": 3,
+          "message": "A sensitive credential appears to be hardcoded in the source code.",
+          "recommendation": "Store secrets in environment variables or a secure secret manager.",
+          "fix_recommendation": "Store credentials in environment variables or a secure secret manager.",
+          "corrected_code": "import os\n\nAPI_KEY = os.getenv(\"API_KEY\")",
+          "explanation": "The application reads the secret from its environment instead of exposing it in source code.",
+          "best_practice": "Never commit passwords, API keys or tokens to source control."
+        },
+        {
+          "type": "SQL Injection",
+          "severity": "HIGH",
+          "line": 6,
+          "message": "SQL query appears to be constructed using string concatenation.",
+          "recommendation": "Use parameterized queries or prepared statements instead of string concatenation.",
+          "fix_recommendation": "Use parameterized queries instead of string concatenation.",
+          "corrected_code": "cursor.execute(\n    \"SELECT * FROM users WHERE username = ?\",\n    (username,)\n)",
+          "explanation": "Parameterized queries keep user input separate from SQL commands.",
+          "best_practice": "Always use parameterized queries when handling database input."
+        },
+        {
+          "type": "Debug Statement",
+          "severity": "LOW",
+          "line": 7,
+          "message": "Print statement found in source code.",
+          "recommendation": "Remove debugging print statements or use proper logging.",
+          "fix_recommendation": "Remove debugging output or replace it with proper logging.",
+          "corrected_code": "import logging\n\nlogging.basicConfig(level=logging.INFO)\nlogging.info(\"Application started\")",
+          "explanation": "A logging framework provides controlled and configurable application logs.",
+          "best_practice": "Avoid exposing sensitive information through debug output."
+        }
+      ],
+      "pr_summary": {
+        "language": "Python",
+        "executive_overview": "The Python code review identified 3 findings, including 2 HIGH, 0 MEDIUM, and 1 LOW severity issues.",
+        "severity_breakdown": {
+          "HIGH": 2,
+          "MEDIUM": 0,
+          "LOW": 1
+        },
+        "total_findings": 3,
+        "prioritized_fix_list": [
+          {
+            "type": "Hardcoded Secret",
+            "severity": "HIGH",
+            "line": 3,
+            "issue": "A sensitive credential appears to be hardcoded in the source code.",
+            "recommended_fix": "Store credentials in environment variables or a secure secret manager.",
+            "corrected_code": "import os\n\nAPI_KEY = os.getenv(\"API_KEY\")"
+          },
+          {
+            "type": "SQL Injection",
+            "severity": "HIGH",
+            "line": 6,
+            "issue": "SQL query appears to be constructed using string concatenation.",
+            "recommended_fix": "Use parameterized queries instead of string concatenation.",
+            "corrected_code": "cursor.execute(\n    \"SELECT * FROM users WHERE username = ?\",\n    (username,)\n)"
+          },
+          {
+            "type": "Debug Statement",
+            "severity": "LOW",
+            "line": 7,
+            "issue": "Print statement found in source code.",
+            "recommended_fix": "Remove debugging output or replace it with proper logging.",
+            "corrected_code": "import logging\n\nlogging.basicConfig(level=logging.INFO)\nlogging.info(\"Application started\")"
+          }
+        ],
+        "conclusion": "Critical security or quality issues require attention before the code is considered ready for approval."
+      }
+    },
+    {
+      "sample": "Java vulnerable sample",
+      "language": "Java",
+      "expected_findings": [
+        "Cross-Site Scripting (XSS)",
+        "Debug Statement",
+        "Hardcoded Secret",
+        "Insecure Authentication",
+        "SQL Injection"
+      ],
+      "actual_findings": [
+        "Cross-Site Scripting (XSS)",
+        "Debug Statement",
+        "Hardcoded Secret",
+        "Insecure Authentication",
+        "SQL Injection"
+      ],
+      "total_findings": 5,
+      "missing_findings": [],
+      "unexpected_findings": [],
+      "remediation_complete": true,
+      "summary_consistent": true,
+      "passed": true,
+      "findings": [
+        {
+          "type": "Hardcoded Secret",
+          "severity": "HIGH",
+          "line": 2,
+          "message": "A sensitive credential appears to be hardcoded.",
+          "recommendation": "Use environment variables or a secure secret manager.",
+          "fix_recommendation": "Store credentials in environment variables or a secure secret manager.",
+          "corrected_code": "String apiKey = System.getenv(\"API_KEY\");",
+          "explanation": "The application retrieves the secret from an environment variable.",
+          "best_practice": "Keep credentials outside source code and protect the environment where they are stored."
+        },
+        {
+          "type": "SQL Injection",
+          "severity": "HIGH",
+          "line": 5,
+          "message": "SQL query may be constructed using string concatenation.",
+          "recommendation": "Use PreparedStatement with parameterized queries.",
+          "fix_recommendation": "Use parameterized queries instead of string concatenation.",
+          "corrected_code": "String query = \"SELECT * FROM users WHERE username = ?\";\nPreparedStatement stmt = connection.prepareStatement(query);\nstmt.setString(1, username);\nResultSet result = stmt.executeQuery();",
+          "explanation": "PreparedStatement safely binds user input as query parameters.",
+          "best_practice": "Use PreparedStatement instead of building SQL queries through concatenation."
+        },
+        {
+          "type": "Debug Statement",
+          "severity": "LOW",
+          "line": 6,
+          "message": "Debug print statement found in Java code.",
+          "recommendation": "Use a proper logging framework.",
+          "fix_recommendation": "Remove debugging output or replace it with proper logging.",
+          "corrected_code": "private static final Logger logger =\n    LoggerFactory.getLogger(MyClass.class);\n\nlogger.info(\"Application started\");",
+          "explanation": "A logging framework provides configurable logging levels.",
+          "best_practice": "Use a logging framework such as SLF4J instead of System.out.println."
+        },
+        {
+          "type": "Cross-Site Scripting (XSS)",
+          "severity": "HIGH",
+          "line": 10,
+          "message": "HTML content may contain untrusted user input.",
+          "recommendation": "Escape untrusted input or use safe DOM APIs.",
+          "fix_recommendation": "Escape untrusted input or use safe output methods.",
+          "corrected_code": "element.textContent = userInput;",
+          "explanation": "textContent treats the input as text rather than interpreting it as HTML.",
+          "best_practice": "Avoid inserting untrusted input through innerHTML."
+        },
+        {
+          "type": "Insecure Authentication",
+          "severity": "HIGH",
+          "line": 14,
+          "message": "Password appears to be compared with a plaintext value.",
+          "recommendation": "Use secure password hashing and verification.",
+          "fix_recommendation": "Use secure password hashing and verification instead of plaintext comparisons.",
+          "corrected_code": "// Example using a BCrypt password encoder\nif (passwordEncoder.matches(password, storedPasswordHash)) {\n    // Login successful\n}",
+          "explanation": "The supplied password is checked against a securely stored password hash.",
+          "best_practice": "Use a trusted password hashing library rather than storing or comparing plaintext passwords."
+        }
+      ],
+      "pr_summary": {
+        "language": "Java",
+        "executive_overview": "The Java code review identified 5 findings, including 4 HIGH, 0 MEDIUM, and 1 LOW severity issues.",
+        "severity_breakdown": {
+          "HIGH": 4,
+          "MEDIUM": 0,
+          "LOW": 1
+        },
+        "total_findings": 5,
+        "prioritized_fix_list": [
+          {
+            "type": "Hardcoded Secret",
+            "severity": "HIGH",
+            "line": 2,
+            "issue": "A sensitive credential appears to be hardcoded.",
+            "recommended_fix": "Store credentials in environment variables or a secure secret manager.",
+            "corrected_code": "String apiKey = System.getenv(\"API_KEY\");"
+          },
+          {
+            "type": "SQL Injection",
+            "severity": "HIGH",
+            "line": 5,
+            "issue": "SQL query may be constructed using string concatenation.",
+            "recommended_fix": "Use parameterized queries instead of string concatenation.",
+            "corrected_code": "String query = \"SELECT * FROM users WHERE username = ?\";\nPreparedStatement stmt = connection.prepareStatement(query);\nstmt.setString(1, username);\nResultSet result = stmt.executeQuery();"
+          },
+          {
+            "type": "Cross-Site Scripting (XSS)",
+            "severity": "HIGH",
+            "line": 10,
+            "issue": "HTML content may contain untrusted user input.",
+            "recommended_fix": "Escape untrusted input or use safe output methods.",
+            "corrected_code": "element.textContent = userInput;"
+          },
+          {
+            "type": "Insecure Authentication",
+            "severity": "HIGH",
+            "line": 14,
+            "issue": "Password appears to be compared with a plaintext value.",
+            "recommended_fix": "Use secure password hashing and verification instead of plaintext comparisons.",
+            "corrected_code": "// Example using a BCrypt password encoder\nif (passwordEncoder.matches(password, storedPasswordHash)) {\n    // Login successful\n}"
+          },
+          {
+            "type": "Debug Statement",
+            "severity": "LOW",
+            "line": 6,
+            "issue": "Debug print statement found in Java code.",
+            "recommended_fix": "Remove debugging output or replace it with proper logging.",
+            "corrected_code": "private static final Logger logger =\n    LoggerFactory.getLogger(MyClass.class);\n\nlogger.info(\"Application started\");"
+          }
+        ],
+        "conclusion": "Critical security or quality issues require attention before the code is considered ready for approval."
+      }
+    },
+    {
+      "sample": "Clean Python sample",
+      "language": "Python",
+      "expected_findings": [],
+      "actual_findings": [],
+      "total_findings": 0,
+      "missing_findings": [],
+      "unexpected_findings": [],
+      "remediation_complete": true,
+      "summary_consistent": true,
+      "passed": true,
+      "findings": [],
+      "pr_summary": {
+        "language": "Python",
+        "executive_overview": "No code quality or security issues were detected in the submitted Python code.",
+        "severity_breakdown": {
+          "HIGH": 0,
+          "MEDIUM": 0,
+          "LOW": 0
+        },
+        "total_findings": 0,
+        "prioritized_fix_list": [],
+        "conclusion": "No findings were reported. The submitted code passed the current analysis rules."
+      }
+    }
+  ]
+}

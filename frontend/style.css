@@ -1219,7 +1219,7 @@ button:disabled {
     margin: 12px 0;
     border-radius: 8px;
     overflow-x: auto;
-    background: #f1f3f5;
+    background: #303438;
     font-size: 13px;
 }
 
@@ -1235,7 +1235,7 @@ button:disabled {
 }
 
 .chat-message-content blockquote {
-    border-left: 3px solid #cbd5e1;
+    border-left: 3px solid #252b32;
     padding-left: 12px;
     margin: 12px 0;
 }
@@ -1250,7 +1250,138 @@ button:disabled {
 
 .chat-message-content th,
 .chat-message-content td {
-    border: 1px solid #ddd;
+    border: 1px solid #0e0c15;
     padding: 8px;
     text-align: left;
+}
+
+
+/* Report export control */
+.review-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@media (max-width: 640px) {
+    .review-heading-actions {
+        align-items: flex-end;
+        flex-direction: column;
+    }
+}
+/* Analytics Dashboard */
+
+.analytics-section {
+    margin-top: 30px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    color: var(--muted, #94a3b8);
+    font-size: 14px;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+    height: 350px;
+}
+
+.chart-card h3 {
+    font-size: 16px;
+    margin: 0 0 18px;
+}
+
+.chart-card canvas {
+    max-height: 270px;
+}
+
+.chart-wide {
+    grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-wide {
+        grid-column: span 1;
+    }
+}
+
+#security3DChart {
+    width: 100%;
+    height: 450px;
+    min-height: 350px;
+    touch-action: pan-y;
+}
+
+#security3DChart {
+    width: 100%;
+    height: 400px;
+    min-height: 350px;
+}
+
+.chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-secondary, #64748b);
+    font-size: 14px;
+}
+
+
+/* Health Gauge + 3D Chart side-by-side */
+
+.charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chart-side-card {
+    grid-column: span 1;
+    min-width: 0;
+    height: 440px;
+}
+
+.chart-side-card canvas {
+    max-height: 350px;
+}
+
+.chart-side-card.chart-3d-card {
+    height: 440px;
+}
+
+.chart-side-card #security3DChart {
+    height: 365px;
+    min-height: 300px;
+}
+
+/* Stack charts on smaller screens */
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-side-card {
+        grid-column: span 1;
+    }
 }

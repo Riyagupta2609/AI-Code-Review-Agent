@@ -2,7 +2,6 @@ from pathlib import Path
 import faiss
 from sentence_transformers import SentenceTransformer
 
-
 # -----------------------------
 # Paths
 # -----------------------------

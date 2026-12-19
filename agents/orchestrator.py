@@ -44,10 +44,25 @@ class CodeReviewOrchestrator:
             code_findings = code_future.result()
             security_findings = security_future.result()
 
-        all_findings = code_findings + security_findings
+        # Merge results and remove duplicate reports produced by overlapping
+        # rules in the two agents (for example, an empty Java catch block).
+        merged_findings = code_findings + security_findings
+        all_findings = []
+        seen_findings = set()
+
+        for finding in merged_findings:
+            key = (
+                str(finding.get("type", "")).strip().lower(),
+                str(finding.get("severity", "LOW")).strip().upper(),
+                finding.get("line")
+            )
+            if key in seen_findings:
+                continue
+            seen_findings.add(key)
+            all_findings.append(finding)
 
         all_findings.sort(
-            key=lambda finding: finding.get("line", 0)
+            key=lambda finding: finding.get("line", 0) or 0
         )
 
         # Generate remediation for all detected findings

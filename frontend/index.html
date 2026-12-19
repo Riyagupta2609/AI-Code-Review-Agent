@@ -166,10 +166,70 @@
                     <h2>Review Overview</h2>
                 </div>
 
-                <span id="analysisLanguage" class="language-tag"></span>
+                <div class="review-heading-actions">
+                    <span id="analysisLanguage" class="language-tag"></span>
+                    <button
+                        type="button"
+                        id="downloadReportBtn"
+                        class="button button-secondary"
+                        disabled
+                    >
+                        Download PDF Report
+                    </button>
+                </div>
 
             </div>
+            <!-- Analytics Dashboard -->
+<section class="analytics-section">
 
+    <div class="section-heading">
+        <h2>Code Analysis Analytics</h2>
+        <p>Visual overview of detected code issues and security risks.</p>
+    </div>
+
+    <div class="charts-grid">
+
+        <!-- Radar Chart -->
+        <div class="chart-card">
+            <h3>Vulnerability Overview</h3>
+            <canvas id="radarChart"></canvas>
+        </div>
+
+        <!-- Pie Chart -->
+        <div class="chart-card">
+            <h3>Severity Distribution</h3>
+            <canvas id="severityChart"></canvas>
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="chart-card chart-wide">
+            <h3>Findings by Category</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        
+<!-- Health Gauge -->
+<div class="chart-card chart-side-card">
+    <h3>Code Health Score</h3>
+    <canvas id="healthGauge"></canvas>
+</div>
+
+<!-- Interactive 3D Security Chart -->
+<div class="chart-card chart-side-card chart-3d-card">
+    <div class="chart-card-heading">
+        <h3>Finding Distribution</h3>
+        <span>Drag to rotate · Hover for details</span>
+    </div>
+    <div id="security3DChart"
+         role="img"
+         aria-label="Interactive 3D visualization of code findings">
+    </div>
+</div>
+
+
+    </div>
+
+</section>
 
             <!-- Overview cards -->
 
@@ -472,7 +532,9 @@
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
     <!-- Your existing JavaScript -->
-    <script src="/static/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script src="/static/script.js"></script>
 
 </body>
 </html>
