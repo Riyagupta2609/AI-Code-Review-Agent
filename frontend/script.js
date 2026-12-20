@@ -182,6 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const reportPayload = {
                     filename: latestReviewContext.filename,
                     language: latestReviewContext.language,
+                    source_code: latestReviewContext.code,
                     findings: latestReviewContext.findings,
                     pr_summary: latestReviewContext.pr_summary,
                     health_score: latestReviewContext.health_score,

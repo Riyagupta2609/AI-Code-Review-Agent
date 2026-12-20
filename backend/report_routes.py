@@ -19,6 +19,7 @@ class ReportRequest(BaseModel):
     severity_counts: dict[str, int] = Field(default_factory=dict)
     health_score: int | None = Field(default=None, ge=0, le=100)
     health_status: str | None = Field(default=None, max_length=80)
+    source_code: str | None = Field(default=None, max_length=100000)
 
 
 @router.post("/report")

@@ -10,3 +10,4 @@ python-dotenv
 reportlab
 pytest
 httpx
+pypdf
