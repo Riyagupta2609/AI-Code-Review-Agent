@@ -93,6 +93,9 @@ The web interface provides:
 
 The dashboard includes visual representations of security findings, severity distribution, issue categories, and overall code health. A 3D security visualization provides an interactive view of findings and supports rotation and exploration.
 
+<img width="1721" height="1036" alt="image" src="https://github.com/user-attachments/assets/e97de90d-ac97-42aa-8e38-993f4931196f" />
+<img width="1720" height="852" alt="image" src="https://github.com/user-attachments/assets/07cf18ad-ab65-4e3f-b657-7bfbf1d3e4a0" />
+
 ### 7. PDF Security Review Reports
 
 The application includes a PDF report generation feature that allows developers to download a structured report of their code analysis.
@@ -109,6 +112,10 @@ The generated report includes:
 - Prioritized improvement recommendations.
 
 The PDF report provides a consolidated record of the analysis and can be used for reviewing findings, documenting results, and presenting the project's security assessment.
+
+<img width="1707" height="320" alt="image" src="https://github.com/user-attachments/assets/84912fed-da4e-4876-bf94-e89288970d1f" />
+<img width="973" height="937" alt="image" src="https://github.com/user-attachments/assets/30857557-be61-461d-838e-d725c68cdfec" />
+
 
 ### 8. Testing and Evaluation
 
