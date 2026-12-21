@@ -17,7 +17,48 @@ document.addEventListener("DOMContentLoaded", () => {
     let latestReviewContext = null;
 
     const downloadReportBtn = document.getElementById("downloadReportBtn");
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
 
+    function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+
+        const isDark = theme === "dark";
+
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        localStorage.setItem("codeReviewTheme", theme);
+
+        // Refresh existing charts to update their theme.
+        if (typeof Chart !== "undefined") {
+            Chart.defaults.color = isDark ? "#cbd5e1" : "#475569";
+            Chart.defaults.borderColor = isDark ? "#334155" : "#e2e8f0";
+
+            if (latestReviewContext) {
+                renderCharts(latestReviewContext);
+                render3DSecurityChart(latestReviewContext);
+            }
+        }
+    }
+
+    // Restore saved theme
+    const savedTheme = localStorage.getItem("codeReviewTheme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme =
+            document.documentElement.dataset.theme || "light";
+
+        applyTheme(currentTheme === "light" ? "dark" : "light");
+    });
     function createElement(tag, className, text = "") {
         const element = document.createElement(tag);
         if (className) element.className = className;

@@ -1385,3 +1385,362 @@ button:disabled {
         grid-column: span 1;
     }
 }
+/* =========================================
+   Theme Toggle
+========================================= */
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--primary-soft);
+}
+
+/* Dark Theme */
+
+:root[data-theme="dark"] {
+    --background: #04060a;
+    --surface: #1e293b;
+    --surface-soft: #263449;
+
+    --text: #e2e8f0;
+    --text-secondary: #a5b4c8;
+    --text-muted: #94a3b8;
+
+    --border: #334155;
+
+    --primary: #477db8;
+    --primary-hover: #386a9f;
+    --primary-soft: #263d58;
+
+    --success: #4ade80;
+    --success-soft: #173b30;
+
+    --high: #f87171;
+    --high-soft: #452626;
+
+    --medium: #fbbf24;
+    --medium-soft: #44351d;
+
+    --low: #60a5fa;
+    --low-soft: #243b56;
+}
+
+/* Main headings and text */
+
+:root[data-theme="dark"] .page-heading h1,
+:root[data-theme="dark"] .panel-heading h2,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .overview-number,
+:root[data-theme="dark"] .finding-title h3 {
+    color: var(--text);
+}
+
+/* Panels and cards */
+
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .overview-card,
+:root[data-theme="dark"] .chart-card,
+:root[data-theme="dark"] .finding-card,
+:root[data-theme="dark"] .summary-block,
+:root[data-theme="dark"] .chat-messages {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+/* Input fields */
+
+:root[data-theme="dark"] .field-group select,
+:root[data-theme="dark"] .field-group input[type="file"],
+:root[data-theme="dark"] .code-field textarea,
+:root[data-theme="dark"] .chat-form textarea {
+    background: #020305;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .field-group label,
+:root[data-theme="dark"] .finding-message,
+:root[data-theme="dark"] .finding-detail p,
+:root[data-theme="dark"] .summary-block p {
+    color: var(--text-secondary);
+}
+
+/* Secondary buttons */
+
+:root[data-theme="dark"] .button-secondary {
+    background: var(--surface-soft);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .button-secondary:hover {
+    background: #334155;
+}
+
+/* Tags and code blocks */
+
+:root[data-theme="dark"] .language-tag,
+:root[data-theme="dark"] .suggestion {
+    background: var(--surface-soft);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .corrected-code,
+:root[data-theme="dark"] .fix-item {
+    background: #111c2e;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* Chat */
+
+:root[data-theme="dark"] .chat-message.assistant {
+    background: var(--surface-soft);
+    color: var(--text);
+}
+
+:root[data-theme="dark"] .chat-message.user {
+    color: #363131;
+}
+
+/* Theme transition */
+
+body,
+.topbar,
+.panel,
+.overview-card,
+.chart-card,
+.finding-card {
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+
+/* =========================================
+   Dark Theme - Chat Assistant Refinements
+========================================= */
+
+/* Assistant message text */
+html[data-theme="dark"] .chat-message.assistant .chat-message-content,
+html[data-theme="dark"] .chat-message.assistant .message-content {
+    color: #dbe4f0 !important;
+    background: #151d2a;
+    border-color: #222a36;
+}
+
+/* Headings and bold text */
+html[data-theme="dark"] .chat-message.assistant .message-content h1,
+html[data-theme="dark"] .chat-message.assistant .message-content h2,
+html[data-theme="dark"] .chat-message.assistant .message-content h3,
+html[data-theme="dark"] .chat-message.assistant .message-content strong {
+    color: #f1f5f9 !important;
+}
+
+/* Paragraphs and lists */
+html[data-theme="dark"] .chat-message.assistant .message-content p,
+html[data-theme="dark"] .chat-message.assistant .message-content li {
+    color: #dbe4f0 !important;
+}
+
+/* Inline code */
+html[data-theme="dark"] .chat-message.assistant .message-content code {
+    background: #0f161f;
+    color: #93c5fd !important;
+}
+
+/* Code blocks */
+html[data-theme="dark"] .chat-message.assistant .message-content pre {
+    background: #111c2e;
+    color: #e2e8f0 !important;
+    border: 1px solid #35465c;
+}
+
+/* Tables */
+html[data-theme="dark"] .chat-message.assistant .message-content th {
+    background: #191f29;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .chat-message.assistant .message-content td,
+html[data-theme="dark"] .chat-message.assistant .message-content th {
+    border-color: #45556b !important;
+    color: #dbe4f0 !important;
+}
+
+/* Blockquotes */
+html[data-theme="dark"] .chat-message.assistant .message-content blockquote {
+    background: #19283b;
+    color: #cbd5e1 !important;
+    border-left-color: #60a5fa;
+}
+
+/* Horizontal separators */
+html[data-theme="dark"] .chat-message.assistant .message-content hr {
+    border-top-color: #45556b !important;
+}
+
+/* Links */
+html[data-theme="dark"] .chat-message.assistant .message-content a {
+    color: #93c5fd !important;
+}
+
+
+
+/* =========================================
+   Dark Theme - Border Refinements
+========================================= */
+
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .overview-card,
+html[data-theme="dark"] .finding-card,
+html[data-theme="dark"] .chat-container,
+html[data-theme="dark"] .chat-form,
+html[data-theme="dark"] .sources-container,
+html[data-theme="dark"] .chat-source,
+html[data-theme="dark"] .fix-item {
+    border-color: #11171f !important;
+}
+
+/* Horizontal separators */
+html[data-theme="dark"] hr,
+html[data-theme="dark"] .page-footer,
+html[data-theme="dark"] .chat-form {
+    border-color: #202835 !important;
+}
+
+/* Chat source references */
+html[data-theme="dark"] .chat-source {
+    background: #131e2d;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .chat-source strong {
+    color: #f1f5f9;
+}
+
+/* Chat input area */
+html[data-theme="dark"] .chat-form textarea {
+    background: transparent;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .chat-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =========================================
+   Dark Mode - Dashboard Heading Visibility
+========================================= */
+
+html[data-theme="dark"] .summary-block h3,
+html[data-theme="dark"] .fix-item-title,
+html[data-theme="dark"] .finding-title h3,
+html[data-theme="dark"] .finding-detail h4,
+html[data-theme="dark"] .panel-heading h2,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .chart-card h3 {
+    color: #eaf1fa !important;
+}
+
+/* Overview card numbers */
+html[data-theme="dark"] .overview-number,
+html[data-theme="dark"] .health-value span {
+    color: #f1f5f9 !important;
+}
+
+/* Keep supporting text readable */
+html[data-theme="dark"] .summary-block p,
+html[data-theme="dark"] .fix-item-description,
+html[data-theme="dark"] .finding-message,
+html[data-theme="dark"] .finding-detail p {
+    color: #bdc9d8 !important;
+}
+
+/* Small labels */
+html[data-theme="dark"] .card-label,
+html[data-theme="dark"] .card-note,
+html[data-theme="dark"] .finding-line {
+    color: #aebdd0 !important;
+}
+
+
+/* =========================================
+   Dark Mode - Chat Input Panel
+========================================= */
+
+/* Main chat form container */
+html[data-theme="dark"] .chat-form,
+html[data-theme="dark"] .chat-input-container {
+    background: #1e293b !important;
+    border-color: #344154 !important;
+    color: #dbe4f0 !important;
+}
+
+/* Textarea */
+html[data-theme="dark"] .chat-form textarea,
+html[data-theme="dark"] .chat-input-container textarea {
+    background: #111c2e !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #3a4b62 !important;
+    border-radius: 8px;
+}
+
+html[data-theme="dark"] .chat-form textarea::placeholder,
+html[data-theme="dark"] .chat-input-container textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Send button */
+html[data-theme="dark"] .chat-form button {
+    background: #477db8;
+    color: #ffffff;
+    border: none;
+}
+
+html[data-theme="dark"] .chat-form button:hover {
+    background: #386a9f;
+}
+
+/* Enter to send instructions */
+html[data-theme="dark"] .chat-form small,
+html[data-theme="dark"] .chat-form p {
+    color: #94a3b8 !important;
+}
+
+/* Knowledge base references */
+html[data-theme="dark"] .chat-sources,
+html[data-theme="dark"] .sources-container,
+html[data-theme="dark"] .chat-form details,
+html[data-theme="dark"] .chat-form summary {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    border-color: #344154 !important;
+}
+
+/* Chat panel bottom border */
+html[data-theme="dark"] .chat-container {
+    background: #1e293b !important;
+    border-color: #344154 !important;
+}
