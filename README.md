@@ -17,8 +17,9 @@ The platform combines rule-based code analysis with Retrieval-Augmented Generati
 - Uses separate analysis agents for different programming languages.
 - Executes code analysis and security analysis in parallel through an orchestrator.
 - Combines findings from specialized agents for a consolidated review.
-
-<img width="1242" height="1020" alt="image" src="https://github.com/user-attachments/assets/4e30a7e9-8449-422c-b4cf-2320bb7320db" />
+- 
+<img width="1833" height="973" alt="image" src="https://github.com/user-attachments/assets/f280f23f-1302-4415-abc7-5c227b1d9988" />
+<img width="1267" height="1017" alt="image" src="https://github.com/user-attachments/assets/2169311a-6026-4e7b-bb1f-13361b2b16be" />
 
 ### 2. Security Vulnerability Detection
 
@@ -76,7 +77,7 @@ It uses:
 
 The assistant helps explain vulnerabilities, review findings, understand remediation suggestions, and answer programming and cybersecurity-related questions. It also follows a domain restriction to avoid unrelated general-purpose queries.
 
-<img width="1732" height="975" alt="image" src="https://github.com/user-attachments/assets/2ccced03-4824-477e-bd0b-c72893d1352a" />
+<img width="1560" height="977" alt="image" src="https://github.com/user-attachments/assets/37577c47-0702-48ed-b82f-5e6472b678e8" />
 
 ### 6. Interactive Dashboard
 
